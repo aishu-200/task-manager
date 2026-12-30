@@ -1,0 +1,166 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f5fb;
+    color: #252641;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #777;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.stat h2 {
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.stat p {
+    color: #777;
+}
+
+.task-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.task-section h2 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input, button {
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    background: #635bdb;
+    color: white;
+    border: none;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filters button {
+    background: #eeeef5;
+    color: #333;
+}
+
+.filters button.active {
+    background: #635bdb;
+    color: white;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.task-info h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.task-info p {
+    color: #888;
+    font-size: 13px;
+}
+
+.completed h3 {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.done {
+    background: #20a779;
+}
+
+.delete {
+    background: #e45b68;
+}
+
+.empty {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+}
+
+@media(max-width: 700px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .task {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
