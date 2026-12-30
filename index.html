@@ -1,99 +1,210 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Task Manager</title>
+    <title>My Study Planner</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="background-effects" aria-hidden="true">
-        <span class="orb orb-one"></span>
-        <span class="orb orb-two"></span>
-        <span class="orb orb-three"></span>
-        <span class="scan-line"></span>
+        <div class="snowfall" id="snowfall"></div>
     </div>
 
-    <div class="container">
+    <main class="app-shell">
+        <header class="hero">
+            <div class="hero-decoration hero-decoration-left" aria-hidden="true">✦</div>
+            <div class="hero-decoration hero-decoration-right" aria-hidden="true">✧</div>
 
-        <header>
             <div class="brand">
-                <div class="cute-logo" aria-hidden="true">
-                    <svg viewBox="0 0 72 72" role="img">
-                        <circle cx="36" cy="36" r="32" fill="#7867ea" opacity=".12"/>
-                        <path d="M14 25c8-3 15-1 22 4v29c-7-5-14-7-22-4V25Z" fill="#c9bfff"/>
-                        <path d="M58 25c-8-3-15-1-22 4v29c7-5 14-7 22-4V25Z" fill="#a8ead7"/>
-                        <path d="M36 29v29" stroke="#4f467c" stroke-width="3" stroke-linecap="round"/>
-                        <circle cx="28" cy="41" r="2" fill="#4f467c"/>
-                        <circle cx="44" cy="41" r="2" fill="#4f467c"/>
-                        <path d="M31 47c3 3 7 3 10 0" fill="none" stroke="#4f467c" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M58 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#55bfa2"/>
+                <div class="book-logo" aria-hidden="true">
+                    <svg viewBox="0 0 76 76">
+                        <circle cx="38" cy="38" r="34" fill="#C9E5D2"/>
+                        <path d="M15 25c8-3 15-1 23 4v31c-8-5-15-7-23-4V25Z" fill="#FAF9F4"/>
+                        <path d="M61 25c-8-3-15-1-23 4v31c8-5 15-7 23-4V25Z" fill="#EAF2E9"/>
+                        <path d="M38 29v31" stroke="#183D32" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M22 35c4-1 7 0 10 2M22 42c4-1 7 0 10 2M44 37c3-2 6-3 10-2M44 44c3-2 6-3 10-2" fill="none" stroke="#779B83" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M61 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#779B83"/>
                     </svg>
                 </div>
-                <h1><span>My</span> <span class="title-accent">Study Planner</span></h1>
+
+                <div>
+                    <h1><span>My</span> <span class="heading-accent">Study Planner</span></h1>
+                    <p class="hero-kicker">📚 Learn • ✨ Grow • 🌱 Achieve</p>
+                </div>
             </div>
-            <p>Organize your studies. Stay productive. Achieve your goals.</p>
+
+            <p class="hero-description">Your little space to plan, focus and make every day count! ☁️</p>
         </header>
 
-        <div class="dashboard">
+        <nav class="view-tabs" aria-label="Planner sections">
+            <button type="button" class="active" data-view="tasks">My Tasks</button>
+            <button type="button" data-view="schedule">📅 Study Schedule</button>
+        </nav>
 
-            <div class="stat">
-                <p>Total Tasks</p>
-                <h2 id="total">0</h2>
+        <section class="dashboard" aria-label="Task summary">
+            <article class="stat stat-total">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5h11M8 12h11M8 19h11M3 5h1M3 12h1M3 19h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                    <p>Total Tasks</p>
+                    <h2 id="total">0</h2>
+                </div>
+                <span class="stat-shape" aria-hidden="true"></span>
+            </article>
+
+            <article class="stat stat-pending">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                    <p>Pending Tasks</p>
+                    <h2 id="pending">0</h2>
+                </div>
+                <span class="stat-shape" aria-hidden="true"></span>
+            </article>
+
+            <article class="stat stat-completed">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                    <p>Completed Tasks</p>
+                    <h2 id="completed">0</h2>
+                </div>
+                <span class="stat-shape" aria-hidden="true"></span>
+            </article>
+
+            <article class="stat stat-schedule">
+                <div class="stat-icon" aria-hidden="true">📅</div>
+                <div>
+                    <p>Today's Schedule</p>
+                    <h2 id="scheduleTodayCount">0</h2>
+                    <small id="nextSchedule">No activities yet</small>
+                </div>
+                <span class="stat-shape" aria-hidden="true"></span>
+            </article>
+        </section>
+
+        <div id="tasksView" class="view-content active">
+        <section class="task-panel">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">Plan your day</span>
+                    <h2>Add a New Task</h2>
+                </div>
+                <span class="section-sparkle" aria-hidden="true">✦</span>
             </div>
-
-            <div class="stat">
-                <p>Pending Tasks</p>
-                <h2 id="pending">0</h2>
-            </div>
-
-            <div class="stat">
-                <p>Completed Tasks</p>
-                <h2 id="completed">0</h2>
-            </div>
-
-        </div>
-
-        <div class="task-section">
-
-            <h2>Add a New Task</h2>
 
             <form id="taskForm">
+                <label class="field field-task">
+                    <span>Task</span>
+                    <input type="text" id="taskInput" placeholder="What would you like to accomplish?" required>
+                </label>
 
-                <input type="text" id="taskInput"
-                placeholder="Enter your task..." required>
+                <label class="field">
+                    <span>Subject</span>
+                    <input type="text" id="subjectInput" placeholder="e.g. Mathematics" required>
+                </label>
 
-                <input type="text" id="subjectInput"
-                placeholder="Subject" required>
+                <label class="field">
+                    <span>Due date</span>
+                    <input type="date" id="dateInput" required>
+                </label>
 
-                <input type="date" id="dateInput" required>
-
-                <button type="submit">+ Add Task</button>
-
+                <button class="add-button" type="submit">
+                    <span aria-hidden="true">＋</span>
+                    Add Task
+                </button>
             </form>
+        </section>
 
-            <h2>My Tasks</h2>
-
-            <div class="filters">
-                <button type="button" class="active"
-                onclick="filterTasks('all',this)">All</button>
-
-                <button type="button"
-                onclick="filterTasks('pending',this)">Pending</button>
-
-                <button type="button"
-                onclick="filterTasks('completed',this)">Completed</button>
+        <section class="task-panel task-list-panel">
+            <div class="list-header">
+                <div>
+                    <span class="eyebrow">Stay focused</span>
+                    <h2>My Tasks</h2>
+                </div>
+                <div class="filters" aria-label="Filter tasks">
+                    <button type="button" class="active" onclick="filterTasks('all',this)">All</button>
+                    <button type="button" onclick="filterTasks('pending',this)">Pending</button>
+                    <button type="button" onclick="filterTasks('completed',this)">Completed</button>
+                </div>
             </div>
 
             <div id="taskList"></div>
-
+        </section>
         </div>
 
-    </div>
+        <div id="scheduleView" class="view-content">
+            <section class="task-panel schedule-panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">Plan your focus</span>
+                        <h2>📅 My Study Schedule</h2>
+                    </div>
+                    <span class="section-sparkle" aria-hidden="true">✦</span>
+                </div>
+
+                <form id="scheduleForm">
+                    <label class="field field-task">
+                        <span>Task / Study Activity</span>
+                        <input type="text" id="scheduleTaskInput" placeholder="e.g. Study Data Structures" required>
+                    </label>
+                    <label class="field">
+                        <span>Subject</span>
+                        <input type="text" id="scheduleSubjectInput" placeholder="e.g. Computer Science" required>
+                    </label>
+                    <label class="field">
+                        <span>Date</span>
+                        <input type="date" id="scheduleDateInput" required>
+                    </label>
+                    <label class="field">
+                        <span>Start Time</span>
+                        <input type="time" id="scheduleStartInput" required>
+                    </label>
+                    <label class="field">
+                        <span>End Time</span>
+                        <input type="time" id="scheduleEndInput" required>
+                    </label>
+                    <label class="field field-notes">
+                        <span>Optional Notes</span>
+                        <input type="text" id="scheduleNotesInput" placeholder="Books, goals, reminders...">
+                    </label>
+                    <div class="schedule-form-actions">
+                        <button class="add-button" type="submit" id="scheduleSubmitButton">＋ Add Schedule</button>
+                        <button type="button" class="cancel-edit" id="cancelScheduleEdit" hidden>Cancel Edit</button>
+                    </div>
+                </form>
+                <p class="schedule-warning" id="scheduleWarning" role="alert"></p>
+            </section>
+
+            <section class="task-panel schedule-list-panel">
+                <div class="schedule-list-header">
+                    <div>
+                        <span class="eyebrow">Your timeline</span>
+                        <h2>Daily Study Timeline</h2>
+                    </div>
+                    <div class="schedule-controls">
+                        <div class="schedule-filter-buttons">
+                            <button type="button" class="active" data-schedule-filter="all">All</button>
+                            <button type="button" data-schedule-filter="today">Today</button>
+                            <button type="button" data-schedule-filter="upcoming">Upcoming</button>
+                        </div>
+                        <label>
+                            <span>View date</span>
+                            <input type="date" id="scheduleDateFilter">
+                        </label>
+                    </div>
+                </div>
+                <div id="scheduleList" class="schedule-timeline"></div>
+            </section>
+        </div>
+    </main>
 
     <script src="script.js"></script>
 </body>
