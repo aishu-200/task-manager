@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>My Study Planner 📚</h1>
+            <p>Organize your studies. Stay productive. Achieve your goals.</p>
+        </header>
+
+        <div class="dashboard">
+
+            <div class="stat">
+                <p>Total Tasks</p>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Pending Tasks</p>
+                <h2 id="pending">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Completed Tasks</p>
+                <h2 id="completed">0</h2>
+            </div>
+
+        </div>
+
+        <div class="task-section">
+
+            <h2>Add a New Task</h2>
+
+            <form id="taskForm">
+
+                <input type="text" id="taskInput"
+                placeholder="Enter your task..." required>
+
+                <input type="text" id="subjectInput"
+                placeholder="Subject" required>
+
+                <input type="date" id="dateInput" required>
+
+                <button type="submit">+ Add Task</button>
+
+            </form>
+
+            <h2>My Tasks</h2>
+
+            <div class="filters">
+                <button type="button" class="active"
+                onclick="filterTasks('all',this)">All</button>
+
+                <button type="button"
+                onclick="filterTasks('pending',this)">Pending</button>
+
+                <button type="button"
+                onclick="filterTasks('completed',this)">Completed</button>
+            </div>
+
+            <div id="taskList"></div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
